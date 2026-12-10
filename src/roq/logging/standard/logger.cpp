@@ -17,19 +17,26 @@ namespace standard {
 Logger::Logger(Settings const &) {
 }
 
+void Logger::set_filter(std::string_view const &pattern) {
+  filter_.set(pattern);
+}
+
 void Logger::operator()(Level level, std::string_view const &message) {
-  switch (level) {
-    using enum Level;
-    case DEBUG:
-    case INFO:
-    case WARNING:
-      fmt::println("{}"sv, message);
-      break;
-    case ERROR:
-    case CRITICAL:
-      fmt::println("{}"sv, message);
-      break;
-  }
+  auto helper = [&](auto &message_2) {
+    switch (level) {
+      using enum Level;
+      case DEBUG:
+      case INFO:
+      case WARNING:
+        fmt::println("{}"sv, message_2);
+        break;
+      case ERROR:
+      case CRITICAL:
+        fmt::println("{}"sv, message_2);
+        break;
+    }
+  };
+  filter_.mask(message, helper);
 }
 
 }  // namespace standard

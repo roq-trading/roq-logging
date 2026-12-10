@@ -113,25 +113,32 @@ Logger::~Logger() {
   }
 }
 
+void Logger::set_filter(std::string_view const &pattern) {
+  filter_.set(pattern);
+}
+
 void Logger::operator()(Level level, std::string_view const &message) {
-  switch (level) {
-    using enum Level;
-    case DEBUG:
-      (*out_).log(::spdlog::level::debug, message);
-      break;
-    case INFO:
-      (*out_).log(::spdlog::level::info, message);
-      break;
-    case WARNING:
-      (*out_).log(::spdlog::level::warn, message);
-      break;
-    case ERROR:
-      (*err_).log(::spdlog::level::err, message);
-      break;
-    case CRITICAL:
-      (*err_).log(::spdlog::level::critical, message);
-      break;
-  }
+  auto helper = [&](auto &message_2) {
+    switch (level) {
+      using enum Level;
+      case DEBUG:
+        (*out_).log(::spdlog::level::debug, message_2);
+        break;
+      case INFO:
+        (*out_).log(::spdlog::level::info, message_2);
+        break;
+      case WARNING:
+        (*out_).log(::spdlog::level::warn, message_2);
+        break;
+      case ERROR:
+        (*err_).log(::spdlog::level::err, message_2);
+        break;
+      case CRITICAL:
+        (*err_).log(::spdlog::level::critical, message_2);
+        break;
+    }
+  };
+  filter_.mask(message, helper);
 }
 
 }  // namespace spdlog

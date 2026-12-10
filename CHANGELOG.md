@@ -4,6 +4,10 @@ All notable changes will be documented in this file.
 
 ## Head
 
+### Changed
+
+* Mask sensitive values (default) (#670)
+
 ## 1.2.1 &ndash; 2026-12-10
 
 ## 1.2.0 &ndash; 2026-11-14

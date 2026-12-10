@@ -10,6 +10,8 @@
 
 #include "roq/logging/shared.hpp"
 
+#include "roq/logging/tools/filter.hpp"
+
 #include "roq/logging/standard/logger.hpp"
 
 using namespace std::literals;
@@ -25,20 +27,28 @@ Handler *Handler::INSTANCE = nullptr;
 
 namespace {
 struct Default final : public Handler {
+ protected:
+  void set_filter(std::string_view const &pattern) override { filter_.set(pattern); }
   void operator()(Level level, std::string_view const &message) override {
-    switch (level) {
-      using enum Level;
-      case DEBUG:
-      case INFO:
-      case WARNING:
-        fmt::println(stdout, "{}"sv, message);
-        break;
-      case ERROR:
-      case CRITICAL:
-        fmt::println(stderr, "{}"sv, message);
-        break;
-    }
+    auto helper = [&](auto &message_2) {
+      switch (level) {
+        using enum Level;
+        case DEBUG:
+        case INFO:
+        case WARNING:
+          fmt::println(stdout, "{}"sv, message_2);
+          break;
+        case ERROR:
+        case CRITICAL:
+          fmt::println(stderr, "{}"sv, message_2);
+          break;
+      }
+    };
+    filter_.mask(message, helper);
   }
+
+ private:
+  tools::Filter filter_;
 };
 }  // namespace
 

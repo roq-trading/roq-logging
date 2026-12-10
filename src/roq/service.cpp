@@ -93,4 +93,9 @@ int Service::run() {
   log::info("===== STOP ====="sv);
   return res;
 }
+
+void Service::set_filter(std::string_view const &regex) {
+  handler_.set_filter(regex);
+}
+
 }  // namespace roq

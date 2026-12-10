@@ -40,6 +40,8 @@ struct ROQ_PUBLIC Service {
  protected:
   virtual int main(args::Parser const &) = 0;
 
+  void set_filter(std::string_view const &regex);
+
  private:
   std::string const package_name_;
   std::string const host_;

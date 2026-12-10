@@ -19,6 +19,8 @@ struct ROQ_PUBLIC Handler {
   Handler(Handler &&) = default;
   Handler(Handler const &) = delete;
 
+  virtual void set_filter(std::string_view const &pattern) {}
+
   virtual void operator()(Level, std::string_view const &message) = 0;
 
   static Handler &get_instance() { return *INSTANCE; }

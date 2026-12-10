@@ -25,6 +25,8 @@ requirements:
     - fmt
     - libabseil
     - magic_enum
+    - pcre2
+    - pcre2-static
     - roq-api
     - roq-flags
     - roq-oss-catch2  # [linux]
