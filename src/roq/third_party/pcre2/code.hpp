@@ -6,6 +6,7 @@
 
 #include <pcre2.h>
 
+#include <string_view>
 #include <memory>
 
 namespace roq {

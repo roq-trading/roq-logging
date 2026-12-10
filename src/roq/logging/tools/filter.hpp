@@ -2,6 +2,9 @@
 
 #pragma once
 
+#include <string>
+#include <string_view>
+
 #include "roq/third_party/pcre2/code.hpp"
 #include "roq/third_party/pcre2/match_data.hpp"
 
