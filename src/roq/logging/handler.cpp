@@ -29,7 +29,7 @@ namespace {
 struct Default final : public Handler {
  protected:
   void set_filter(std::string_view const &pattern) override { filter_.set(pattern); }
-  void operator()(Level level, std::string_view const &message) override {
+  void operator()(Level level, std::string &message) override {
     auto helper = [&](auto &message_2) {
       switch (level) {
         using enum Level;

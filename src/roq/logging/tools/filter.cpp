@@ -40,7 +40,7 @@ void Filter::mask_helper(std::string &message) {
   auto ovector = (*match_data_).get_ovector_pointer();
   PCRE2_SIZE offset = 0;
   while ((*match_data_).match(*code_, message, offset)) {
-    memset(std::data(message) + ovector[0], '*', ovector[1] - ovector[0]);
+    std::memset(std::data(message) + ovector[0], '*', ovector[1] - ovector[0]);
     offset = (ovector[1] > offset) ? ovector[1] : offset + 1;
   }
 }

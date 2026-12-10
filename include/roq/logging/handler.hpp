@@ -21,7 +21,7 @@ struct ROQ_PUBLIC Handler {
 
   virtual void set_filter([[maybe_unused]] std::string_view const &pattern) {}
 
-  virtual void operator()(Level, std::string_view const &message) = 0;
+  virtual void operator()(Level, std::string &message) = 0;
 
   static Handler &get_instance() { return *INSTANCE; }
 

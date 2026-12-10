@@ -21,7 +21,7 @@ struct Logger final : public Handler {
  protected:
   void set_filter(std::string_view const &regex) override;
 
-  void operator()(Level, std::string_view const &message) override;
+  void operator()(Level, std::string &message) override;
 
  private:
   tools::Filter filter_;

@@ -117,7 +117,7 @@ void Logger::set_filter(std::string_view const &pattern) {
   filter_.set(pattern);
 }
 
-void Logger::operator()(Level level, std::string_view const &message) {
+void Logger::operator()(Level level, std::string &message) {
   auto helper = [&](auto &message_2) {
     switch (level) {
       using enum Level;

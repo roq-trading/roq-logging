@@ -19,14 +19,11 @@ struct Filter final {
   void set(std::string_view const &pattern);
 
   template <typename Callback>
-  void mask(std::string_view const &message, Callback callback) {
-    if (!code_) {
-      callback(message);
-    } else {
-      std::string buffer{message};
-      mask_helper(buffer);
-      callback(buffer);
+  void mask(std::string &message, Callback callback) {
+    if (code_) {
+      mask_helper(message);
     }
+    callback(message);
   }
 
  protected:
